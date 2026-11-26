@@ -9,9 +9,12 @@
 | Path | Description |
 |---|---|
 | `opencode.json` | Main config: MCP servers, extra skill paths, update check |
+| `AGENTS.md` | Global rules loaded in every project: language, git/commits, comments, tests and skill usage |
 | `command/ticket.md` | `/ticket` — creates a Jira ticket in the DEV project following the NORMUS pattern (PT-BR) |
 | `command/en-review.md` | `/en-review` — analyzes the stored English mistakes and suggests study topics |
 | `skills/jira-ticket/SKILL.md` | NORMUS ticket template and conventions (sections, labels, issue type) |
+| `skills/release/SKILL.md` | Release and auto-update flow; full runbook in `references/releases.md` |
+| `skills/react-component/SKILL.md` | Creates or refactors React components, detects shadcn or follows the project's design system; shadcn reference in `references/shadcn.md` |
 | `skills/en/SKILL.md` | English practice: vocabulary bridge, corrections and error history |
 
 ## Installation
@@ -31,7 +34,7 @@ cd ~/Dotfiles
 stow opencode
 ```
 
-`opencode.json`, `command` and `skills` end up symlinked inside `~/.config/opencode`; the remaining files there (see [local state](#local-state-not-tracked)) are ignored.
+`opencode.json`, `AGENTS.md`, `command` and `skills` end up symlinked inside `~/.config/opencode`; the remaining files there (see [local state](#local-state-not-tracked)) are ignored.
 
 ## Config
 
@@ -55,6 +58,15 @@ stow opencode
 
 - `autoupdate: false` disables opencode's own update check: [mise](../../../mise/.config/mise/README.md) owns the version, and the two would fight over it.
 - `skills.paths` points to the skills tracked in this repo.
+
+## Global instructions
+
+`AGENTS.md` is discovered by opencode in every project (`~/.config/opencode/AGENTS.md`, loaded before the project's own `AGENTS.md`). It holds only rules that apply everywhere: conversation language, commit policy, comment policy, test expectations and which skill to load for releases or React components.
+
+Project-specific rules stay in the repository. Universal procedures live in skills (loaded on demand), not duplicated as `.md` files in each project:
+
+- **Release:** `skills/release/SKILL.md` + `references/releases.md`
+- **React components:** `skills/react-component/SKILL.md` + `references/shadcn.md`
 
 ## MCP: Atlassian
 
