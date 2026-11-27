@@ -24,7 +24,7 @@ Antes de escrever código:
 - TypeScript strict; sem `React.FC` e sem `any`.
 - Arquivos lowercase com hífens; named exports; sem barrel files.
 - **Sempre `export function` inline.** Não use `function` + `export { ... }` no final.
-- Funções helper do arquivo (variantes, mapeadores, subcomponentes locais, constantes auxiliares) ficam **acima** do `export function` principal do componente. O componente exportado vem depois dos helpers.
+- **Orquestrador antes dos helpers `function`:** o `export function` principal vem no início do arquivo; helpers `function` ficam **abaixo** (function declarations são hoisted). Declarações `const`/valores (variantes `cva`, mapas, arrows) ficam **acima** do orquestrador para evitar TDZ. Assim o componente é lido antes dos detalhes.
 - Props: `export interface XProps extends ComponentProps<'elemento'> {}`; com variantes, estenda também `VariantProps<typeof xVariants>`.
 - Importe tipos com `import type { ComponentProps } from 'react'`.
 - `data-slot` em todo componente; estados via `data-*`.

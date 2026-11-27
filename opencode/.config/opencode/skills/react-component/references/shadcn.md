@@ -192,7 +192,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLe
 
 - [ ] Arquivo lowercase com hífens
 - [ ] `export function` inline
-- [ ] Helpers/constantes auxiliares acima do `export function` principal do componente
+- [ ] `export function` principal no início; helpers `function` abaixo; `const`/valores auxiliares acima
 - [ ] `export interface XProps extends ComponentProps<"elemento">` + `VariantProps`
 - [ ] Variantes com `cva()`, classes com `cn()`
 - [ ] `data-slot` para identificação
