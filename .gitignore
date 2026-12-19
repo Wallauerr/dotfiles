@@ -10,5 +10,6 @@ data
 fish/.config/fish/fish_variables
 fish/.config/fish/completions
 *.bak
+*.bak.*
 yazi/.config/yazi/yazi.toml-*
 opencode/.config/opencode/en-errors.json
