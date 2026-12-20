@@ -12,8 +12,10 @@ tree-sitter = "latest"
 codex = "latest"
 gh = "latest"
 ollama = "latest"
+"aqua:jesseduffield/lazygit" = "latest"
 
 [settings]
 self_update.auto = true
 self_update.check_duration = "7d"
 minimum_release_age = "7d"
+tool_update.global_auto = true
